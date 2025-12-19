@@ -1,0 +1,85 @@
+<Window x:Class="VChatTiny.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:VChatTiny.Views"
+        xmlns:extensions="clr-namespace:VChatTiny.Extensions"
+        xmlns:components="clr-namespace:VChatTiny.Components"
+        xmlns:ui="http://schemas.inkore.net/lib/ui/wpf/modern" 
+        xmlns:viewmodels="clr-namespace:VChatTiny.ViewModels" 
+        d:DataContext="{d:DesignInstance Type=viewmodels:MainWindowViewModel}"
+        ui:WindowHelper.UseModernWindowStyle="True"
+        ui:WindowHelper.SystemBackdropType="Mica"
+        ui:TitleBar.Height="36"
+        mc:Ignorable="d"
+        Title="VChatTiny" Height="400" Width="600">
+    <Window.InputBindings>
+        <KeyBinding Modifiers="Control" Key="Enter" Command="{Binding SendMessageCommand}" />
+    </Window.InputBindings>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="2*"/>
+            <RowDefinition Height="0.3*"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Border Grid.Row="0" Margin="10" Padding="10" BorderBrush="#66CCFF" BorderThickness="1" CornerRadius="6">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" extensions:ScrollViewerExtensions.AlwaysScrollToEnd="True">
+                <ItemsControl ItemsSource="{Binding QuickMessages}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <components:QuickMessage/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Border>
+        <Border Grid.Row="1" Margin="10,0,10,0" Padding="5,0,5,0" 
+                Background="#2066CCFF" BorderBrush="#66CCFF" BorderThickness="1" CornerRadius="4">
+            <StackPanel Orientation="Horizontal" 
+            HorizontalAlignment="Stretch" VerticalAlignment="Center" 
+             Background="Transparent">
+                <Button x:Name="ConfigButton" 
+            Content="配置" 
+            Command="{Binding OpenConfigWindowCommand}" 
+            Margin="0" VerticalAlignment="Stretch" Background="Transparent" BorderThickness="0"/>
+                <ui:DropDownButton Content="组件地址复制" Margin="0" VerticalAlignment="Stretch" Background="Transparent" BorderThickness="0">
+                    <ui:DropDownButton.Flyout>
+                        <ui:MenuFlyout Placement="Top">
+                            <MenuItem Header="VChat历史记录" Command="{Binding CopyComponentsCommand}" CommandParameter="VChatHistory" />
+                            <MenuItem Header="EchoLive打字框" Command="{Binding CopyComponentsCommand}" CommandParameter="EchoLiveChat" />
+                            <MenuItem Header="EchoLive历史记录" Command="{Binding CopyComponentsCommand}" CommandParameter="EchoLiveHistory" />
+                        </ui:MenuFlyout>
+                    </ui:DropDownButton.Flyout>
+                </ui:DropDownButton>
+            </StackPanel>
+        </Border>
+        <Popup x:Name="ConfigPopup"
+               PlacementTarget="{Binding ElementName=ConfigButton}"
+               Placement="Top"
+               StaysOpen="False"
+               AllowsTransparency="True"
+               IsOpen="{Binding IsConfigOpen, Mode=TwoWay}"
+               Closed="ConfigPopup_Closed">
+            <Border BorderBrush="#66CCFF" BorderThickness="1" CornerRadius="8" Background="#C0FFFFFF">
+                <components:ConfigPanel/>
+            </Border>
+        </Popup>
+        <Grid Grid.Row="2" Margin="10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="3*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <TextBox Grid.Row="0" Grid.Column="0" Grid.RowSpan="2" Margin="2" 
+                     Text="{Binding Message, UpdateSourceTrigger=PropertyChanged}" 
+                     VerticalAlignment="Stretch" HorizontalAlignment="Stretch" 
+                     TextWrapping="Wrap" BorderBrush="#66CCFF" AcceptsReturn="True"/>
+            <Button Grid.Row="0" Grid.Column="1" BorderBrush="#66CCFF" Content="添加快捷文本" Command="{Binding AddQMessageCommand}" Margin="2" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"  />
+            <Button Grid.Row="1" Grid.Column="1" BorderBrush="#66CCFF" Content="发送（Ctrl+Enter）" Command="{Binding SendMessageCommand}" Margin="2" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+        </Grid>
+    </Grid>
+</Window>

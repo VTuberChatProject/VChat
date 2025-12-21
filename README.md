@@ -1,9 +1,7 @@
-<p align="center">
-  <img src="/Docs/Images/VChatTinyFullLogo.png" />
-</p>
+![](/Docs/Images/VChatTinyFullLogo.png)
 
 
-轻量、快捷的用于无声系虚拟主播直播的桌面端文字发送工具，适配 EchoLive 与VTypeWriter。
+轻量、快捷的用于无声系虚拟主播直播的桌面端文字发送工具，适配 `EchoLive` 与 `VTypeWriter`。
 
 ![](https://img.shields.io/github/license/VTuberChatProject/VChatTiny?style=for-the-badge&logo=gplv3&logoSize=auto&logoColor=%23BD0000)
 ![](https://img.shields.io/badge/WPF-10.0-%2350b1ca?style=for-the-badge)
@@ -25,11 +23,8 @@
 - 头像自动复制与重命名：始终使用 `/avatar.扩展名` 的统一地址
 - 配置与数据本地持久化，轻量无侵入
 
-## 截图
-- 主界面：快捷文本列表 + 输入区 + 配置入口
-- 快速发送：由全局快捷键弹出的小窗
-- 配置面板：端口、快捷键、昵称、头像选择
-（请根据实际效果补充图片）
+## 运行界面
+![](/Docs/Images/VChatTinyMainWindow.png)
 
 ## 开发运行
 - 环境要求：Windows + .NET 10 Desktop（WPF）
@@ -56,6 +51,7 @@
   - 通过VChatWebServer发送EchoLive标准的消息
 - 历史记录支持
   - 接入VChatDanmakuFrontend
+
 ## 配置与数据
 - 路径：`%AppData%\\VChatTiny\\`
 - 快捷文本：`quick_messages.txt`（每行一条）

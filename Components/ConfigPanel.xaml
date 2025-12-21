@@ -4,29 +4,30 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:ui="http://schemas.inkore.net/lib/ui/wpf/modern"
+             xmlns:lang="clr-namespace:VChatTiny"
              mc:Ignorable="d"
              MinWidth="220">
     <Border Padding="12" Background="Transparent">
         <StackPanel>
-            <TextBlock Text="打字姬组件端口" />
+            <TextBlock Text="{I18N {x:Static lang:LangKeys.PortLabel}}" />
             <ui:NumberBox
                 Value="{Binding Port, Mode=TwoWay}"
                 Minimum="1"
                 Maximum="65535" HorizontalAlignment="Stretch" 
                 BorderThickness="1" BorderBrush="#66CCFF" Background="Transparent" />
-            <TextBlock Text="快捷发送快捷键" />
+            <TextBlock Text="{I18N {x:Static lang:LangKeys.HotKeyLabel}}" />
             <TextBox
                 Text="{Binding HotKey, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
                 HorizontalAlignment="Stretch" Background="Transparent"
                 BorderThickness="1" BorderBrush="#66CCFF" />
-            <TextBlock Text="昵称" Margin="0,8,0,0"/>
+            <TextBlock Text="{I18N {x:Static lang:LangKeys.NicknameLabel}}" Margin="0,8,0,0"/>
             <TextBox
                 Text="{Binding Nickname, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                 HorizontalAlignment="Stretch" Background="Transparent"
                 BorderThickness="1" BorderBrush="#66CCFF" />
-            <TextBlock Text="头像" Margin="0,8,0,0"/>
+            <TextBlock Text="{I18N {x:Static lang:LangKeys.AvatarLabel}}" Margin="0,8,0,0"/>
             <StackPanel Orientation="Horizontal">
-                <Button Content="选择头像" Command="{Binding SelectAvatarCommand}" Margin="0,0,8,0"/>
+                <Button Content="{I18N {x:Static lang:LangKeys.ChooseAvatar}}" Command="{Binding SelectAvatarCommand}" Margin="0,0,8,0"/>
                 <TextBlock Text="{Binding AvatarPath}" VerticalAlignment="Center"/>
             </StackPanel>
         </StackPanel>

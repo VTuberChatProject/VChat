@@ -8,12 +8,13 @@
         xmlns:components="clr-namespace:VChatTiny.Components"
         xmlns:ui="http://schemas.inkore.net/lib/ui/wpf/modern" 
         xmlns:viewmodels="clr-namespace:VChatTiny.ViewModels" 
+        xmlns:lang="clr-namespace:VChatTiny"
         d:DataContext="{d:DesignInstance Type=viewmodels:MainWindowViewModel}"
         ui:WindowHelper.UseModernWindowStyle="True"
         ui:WindowHelper.SystemBackdropType="Mica"
         ui:TitleBar.Height="36"
         mc:Ignorable="d"
-        Title="VChatTiny" Height="400" Width="600">
+        Title="{I18N {x:Static lang:LangKeys.AppTitle}}" Height="400" Width="600">
     <Window.InputBindings>
         <KeyBinding Modifiers="Control" Key="Enter" Command="{Binding SendMessageCommand}" />
     </Window.InputBindings>
@@ -40,15 +41,23 @@
             HorizontalAlignment="Stretch" VerticalAlignment="Center" 
              Background="Transparent">
                 <Button x:Name="ConfigButton" 
-            Content="配置" 
+            Content="{I18N {x:Static lang:LangKeys.Config}}" 
             Command="{Binding OpenConfigWindowCommand}" 
             Margin="0" VerticalAlignment="Stretch" Background="Transparent" BorderThickness="0"/>
-                <ui:DropDownButton Content="组件地址复制" Margin="0" VerticalAlignment="Stretch" Background="Transparent" BorderThickness="0">
+                <ui:DropDownButton Content="{I18N {x:Static lang:LangKeys.CopyComponents}}" Margin="0" VerticalAlignment="Stretch" Background="Transparent" BorderThickness="0">
                     <ui:DropDownButton.Flyout>
                         <ui:MenuFlyout Placement="Top">
-                            <MenuItem Header="VChat历史记录" Command="{Binding CopyComponentsCommand}" CommandParameter="VChatHistory" />
-                            <MenuItem Header="EchoLive打字框" Command="{Binding CopyComponentsCommand}" CommandParameter="EchoLiveChat" />
-                            <MenuItem Header="EchoLive历史记录" Command="{Binding CopyComponentsCommand}" CommandParameter="EchoLiveHistory" />
+                            <MenuItem Header="{I18N {x:Static lang:LangKeys.VChatHistory}}" Command="{Binding CopyComponentsCommand}" CommandParameter="VChatHistory" />
+                            <MenuItem Header="{I18N {x:Static lang:LangKeys.EchoLiveChat}}" Command="{Binding CopyComponentsCommand}" CommandParameter="EchoLiveChat" />
+                            <MenuItem Header="{I18N {x:Static lang:LangKeys.EchoLiveHistory}}" Command="{Binding CopyComponentsCommand}" CommandParameter="EchoLiveHistory" />
+                        </ui:MenuFlyout>
+                    </ui:DropDownButton.Flyout>
+                </ui:DropDownButton>
+                <ui:DropDownButton Content="{I18N {x:Static lang:LangKeys.Language}}" Margin="8,0,0,0" VerticalAlignment="Stretch" Background="Transparent" BorderThickness="0">
+                    <ui:DropDownButton.Flyout>
+                        <ui:MenuFlyout Placement="Top">
+                            <MenuItem Header="{I18N {x:Static lang:LangKeys.Chinese}}" Command="{Binding ChangeLanguageCommand}" CommandParameter="zh-CN" />
+                            <MenuItem Header="{I18N {x:Static lang:LangKeys.English}}" Command="{Binding ChangeLanguageCommand}" CommandParameter="en-US" />
                         </ui:MenuFlyout>
                     </ui:DropDownButton.Flyout>
                 </ui:DropDownButton>
@@ -78,8 +87,8 @@
                      Text="{Binding Message, UpdateSourceTrigger=PropertyChanged}" 
                      VerticalAlignment="Stretch" HorizontalAlignment="Stretch" 
                      TextWrapping="Wrap" BorderBrush="#66CCFF" AcceptsReturn="True"/>
-            <Button Grid.Row="0" Grid.Column="1" BorderBrush="#66CCFF" Content="添加快捷文本" Command="{Binding AddQMessageCommand}" Margin="2" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"  />
-            <Button Grid.Row="1" Grid.Column="1" BorderBrush="#66CCFF" Content="发送（Ctrl+Enter）" Command="{Binding SendMessageCommand}" Margin="2" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+            <Button Grid.Row="0" Grid.Column="1" BorderBrush="#66CCFF" Content="{I18N {x:Static lang:LangKeys.AddQuickMessage}}" Command="{Binding AddQMessageCommand}" Margin="2" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"  />
+            <Button Grid.Row="1" Grid.Column="1" BorderBrush="#66CCFF" Content="{I18N {x:Static lang:LangKeys.SendWithShortcut}}" Command="{Binding SendMessageCommand}" Margin="2" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
         </Grid>
     </Grid>
 </Window>

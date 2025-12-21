@@ -1,9 +1,10 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
+using System.Globalization;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
@@ -76,6 +77,13 @@ namespace VChatTiny.ViewModels
         public void OpenConfigWindow()
         {
             IsConfigOpen = true;
+        }
+
+        [RelayCommand]
+        public void ChangeLanguage(string culture)
+        {
+            if (string.IsNullOrWhiteSpace(culture)) return;
+            I18NExtension.Culture = new CultureInfo(culture);
         }
 
         [RelayCommand]

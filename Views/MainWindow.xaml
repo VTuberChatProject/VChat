@@ -48,6 +48,7 @@
                     <ui:DropDownButton.Flyout>
                         <ui:MenuFlyout Placement="Top">
                             <MenuItem Header="{I18N {x:Static lang:LangKeys.VChatHistory}}" Command="{Binding CopyComponentsCommand}" CommandParameter="VChatHistory" />
+                            <MenuItem Header="{I18N {x:Static lang:LangKeys.CharTypeWriter}}" Command="{Binding CopyComponentsCommand}" CommandParameter="CharTypeWriter" />
                             <MenuItem Header="{I18N {x:Static lang:LangKeys.EchoLiveChat}}" Command="{Binding CopyComponentsCommand}" CommandParameter="EchoLiveChat" />
                             <MenuItem Header="{I18N {x:Static lang:LangKeys.EchoLiveHistory}}" Command="{Binding CopyComponentsCommand}" CommandParameter="EchoLiveHistory" />
                         </ui:MenuFlyout>
@@ -83,7 +84,7 @@
                 <RowDefinition Height="*"/>
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
-            <TextBox Grid.Row="0" Grid.Column="0" Grid.RowSpan="2" Margin="2" 
+            <TextBox x:Name="ContentTextBox" Grid.Row="0" Grid.Column="0" Grid.RowSpan="2" Margin="2" 
                      Text="{Binding Message, UpdateSourceTrigger=PropertyChanged}" 
                      VerticalAlignment="Stretch" HorizontalAlignment="Stretch" 
                      TextWrapping="Wrap" BorderBrush="#66CCFF" AcceptsReturn="True"/>

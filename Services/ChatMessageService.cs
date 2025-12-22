@@ -1,9 +1,10 @@
-﻿using System;
+﻿using EchoLiveAPIMsgXMLConventer.Models;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
 using System.Text.Json;
-using VChatDanmakuAPIBuilder.Models.Messages;
+using VChatWebServer.Models.Messages;
 
 namespace VChatTiny.Services
 {
@@ -27,7 +28,7 @@ namespace VChatTiny.Services
                 target = "@__client",
                 from = new EchoLiveAPIMsgXMLConventer.Models.EchoLiveBasicAPI.EchoLiveFrom()
                 {
-                    name = "VChatLite",
+                    name = "VChatTiny",
                     uuid = Guid.NewGuid().ToString(),
                     type = "server",
                     timestamp = new DateTimeOffset(DateTime.Now).ToUnixTimeMilliseconds()
@@ -44,20 +45,20 @@ namespace VChatTiny.Services
             {
                 Action = "user-message",
                 Target = "@vchat_danmaku",
-                From = new VChatDanmakuAPIBuilder.Models.Common.FromInfo()
+                From = new VChatWebServer.Models.Common.FromInfo()
                 {
-                    Name = name,
+                    Name = "VChatTiny",
                     Uuid = Guid.NewGuid().ToString(),
                     Type = "user",
                     Timestamp = DateTimeOffset.Now.ToUnixTimeMilliseconds()
                 },
-                Data = new VChatDanmakuAPIBuilder.Models.Data.UserMessageData()
+                Data = new VChatWebServer.Models.Data.UserMessageData()
                 {
                     Id = DateTimeOffset.Now.ToUnixTimeMilliseconds(),
                     Content = msg,
                     IsImageMsg = false,
                     ImageUrl = string.Empty,
-                    User = new VChatDanmakuAPIBuilder.Models.Common.UserInfo()
+                    User = new VChatWebServer.Models.Common.UserInfo()
                     {
                         Name = name,
                         Avatar = avatar
@@ -66,6 +67,64 @@ namespace VChatTiny.Services
                     Platform = "VChatTiny"
                 }
             };
+            var jsonStr = JsonSerializer.Serialize(message);
+            VChatWebServer.VChatWebServer.SendJsonMsg(jsonStr);
+        }
+
+        public static void WriteMessageForCharTypeWriter(string name, bool isOpera, string? msg)
+        {
+            MessageBase message;
+            if (isOpera)
+            {
+                message = new OperaMessage()
+                {
+                    Action = "opera-message",
+                    Target = "@char_typewriter",
+                    From = new VChatWebServer.Models.Common.FromInfo()
+                    {
+                        Name = name,
+                        Uuid = Guid.NewGuid().ToString(),
+                        Type = "user",
+                        Timestamp = DateTimeOffset.Now.ToUnixTimeMilliseconds()
+                    },
+                    Data = new VChatWebServer.Models.Data.OperaData()
+                    {
+                        Id = DateTimeOffset.Now.ToUnixTimeMilliseconds(),
+                        Opera = msg,
+                        User = new VChatWebServer.Models.Common.UserInfo()
+                        {
+                            Name = name,
+                            Avatar = ""
+                        },
+                        Platform = "VChatTiny"
+                    }
+                };
+            } else
+            {
+                message = new CharMessage()
+                {
+                    Action = "char-message",
+                    Target = "@char_typewriter",
+                    From = new VChatWebServer.Models.Common.FromInfo()
+                    {
+                        Name = name,
+                        Uuid = Guid.NewGuid().ToString(),
+                        Type = "user",
+                        Timestamp = DateTimeOffset.Now.ToUnixTimeMilliseconds()
+                    },
+                    Data = new VChatWebServer.Models.Data.CharData()
+                    {
+                        Id = DateTimeOffset.Now.ToUnixTimeMilliseconds(),
+                        Char = msg,
+                        User = new VChatWebServer.Models.Common.UserInfo()
+                        {
+                            Name = name,
+                            Avatar = ""
+                        },
+                        Platform = "VChatTiny"
+                    }
+                };
+            }
             var jsonStr = JsonSerializer.Serialize(message);
             VChatWebServer.VChatWebServer.SendJsonMsg(jsonStr);
         }

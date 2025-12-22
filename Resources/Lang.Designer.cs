@@ -2,8 +2,9 @@
 // Generated manually to provide strongly-typed access to Resources\Lang.resx
 // </auto-generated>
 using System;
-using System.Resources;
 using System.Globalization;
+using System.Resources;
+using System.Windows;
 
 namespace VChatTiny.Resources
 {
@@ -34,6 +35,7 @@ namespace VChatTiny.Resources
         public static string Config => ResourceManager.GetString("Config", resourceCulture);
         public static string CopyComponents => ResourceManager.GetString("CopyComponents", resourceCulture);
         public static string VChatHistory => ResourceManager.GetString("VChatHistory", resourceCulture);
+        public static string CharTypeWriter => ResourceManager.GetString("CharTypeWriter", resourceCulture);
         public static string EchoLiveChat => ResourceManager.GetString("EchoLiveChat", resourceCulture);
         public static string EchoLiveHistory => ResourceManager.GetString("EchoLiveHistory", resourceCulture);
         public static string AddQuickMessage => ResourceManager.GetString("AddQuickMessage", resourceCulture);

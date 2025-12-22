@@ -1,17 +1,19 @@
-using System.Text;
 using System.ComponentModel;
+using System.Diagnostics;
+using System.Net.WebSockets;
+using System.Runtime.InteropServices;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Documents;
 using System.Windows.Input;
+using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
-using System.Runtime.InteropServices;
-using System.Windows.Interop;
-using System.Diagnostics;
+using VChatTiny.Services;
 using VChatTiny.ViewModels;
 
 namespace VChatTiny.Views
@@ -36,6 +38,9 @@ namespace VChatTiny.Views
             _vm = new MainWindowViewModel();
             DataContext = _vm;
             _vm.PropertyChanged += Vm_PropertyChanged;
+            //TextCompositionManager.AddPreviewTextInputHandler(ContentTextBox, OnTextInput);
+            //TextCompositionManager.AddTextInputUpdateHandler(ContentTextBox, OnTextInputUpdate);
+            //ContentTextBox.PreviewKeyDown += OnPreviewKeyDown;
             Debug.WriteLine("MainWindow constructed");
         }
 
@@ -247,5 +252,75 @@ namespace VChatTiny.Views
             Debug.WriteLine("EnsureHwndSource failed");
             return false;
         }
+
+        //// 输入法组成阶段（拼音/候选中）
+        //private void OnTextInputUpdate(object sender, TextCompositionEventArgs e)
+        //{
+        //    Trace.WriteLine($"⌨️ 拼音阶段 (Composition): \"{e.TextComposition.CompositionText}\"");
+        //}
+
+        //// ✅ 处理按键（空格、删除等）
+        //private async void OnPreviewKeyDown(object sender, KeyEventArgs e)
+        //{
+        //    string operaKey = "";
+
+        //    // 捕获空格键
+        //    if (e.Key == Key.Space)
+        //    {
+        //        Trace.WriteLine("🟩 空格被按下");
+        //        operaKey = "/space";
+        //        //e.Handled = true; // 可选
+        //    }
+        //    // 捕获删除键
+        //    else if (e.Key == Key.Back)
+        //    {
+        //        Trace.WriteLine("🟥 删除键被按下 (Backspace)");
+        //        operaKey = "/backspace";
+        //        //e.Handled = true; // 可选
+        //    }
+        //    else if (e.Key == Key.Delete)
+        //    {
+        //        Trace.WriteLine("🟥 删除键被按下 (Delete)");
+        //        operaKey = "/delete";
+        //        //e.Handled = true; // 可选
+        //    }
+        //    //else if (e.Key == Key.Enter)
+        //    //{
+        //    //    Trace.WriteLine("🟥 回车被按下 (Enter)");
+        //    //    operaKey = "/enter";
+        //    //    //e.Handled = true; // 可选
+        //    //}
+            
+
+        //    try
+        //    {
+        //        ChatMessageService.WriteMessageForCharTypeWriter(_vm.Nickname, true, operaKey);
+        //        Console.WriteLine("✅ 发送成功");
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        Console.WriteLine("❌ 发送失败: " + ex.Message);
+        //    }
+        //}
+
+        //// 输入法确认阶段（真正的文字上屏）
+        //private async void OnTextInput(object sender, TextCompositionEventArgs e)
+        //{
+        //    string confirmedText = e.TextComposition.Text; // ✅ 确认后的文字
+        //    Trace.WriteLine($"✅ 确认输入: \"{confirmedText}\"");
+
+        //    if (!string.IsNullOrEmpty(confirmedText))
+        //    {
+        //        try
+        //        {
+        //            ChatMessageService.WriteMessageForCharTypeWriter(_vm.Nickname, false, confirmedText);
+        //            Console.WriteLine("✅ 发送成功");
+        //        }
+        //        catch (Exception ex)
+        //        {
+        //            Console.WriteLine("❌ 发送失败: " + ex.Message);
+        //        }
+        //    }
+        //}
     }
 }

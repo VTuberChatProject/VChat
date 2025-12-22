@@ -12,6 +12,7 @@ using System.Windows.Media;
 using Microsoft.Win32;
 using VChatTiny.Interfaces;
 using VChatTiny.Store;
+using VChatTiny.Services;
 
 namespace VChatTiny.ViewModels
 {
@@ -36,6 +37,11 @@ namespace VChatTiny.ViewModels
         [ObservableProperty]
         private bool _isConfigOpen;
 
+        partial void OnMessageChanged(string? value)
+        {
+            ChatMessageService.WriteMessageForCharTypeWriter(Nickname, false, value);
+        }
+
         public MainWindowViewModel()
         {
             var baseDir = Path.Combine(
@@ -54,6 +60,10 @@ namespace VChatTiny.ViewModels
             {
                 VChatWebServer.VChatWebServer.StartWebServer(Port);
             });
+            Task.Run(() =>
+            {
+                Services.APIBroadcast.StartUdpBroadcast(Port);
+            });
         }
 
         [RelayCommand]
@@ -65,13 +75,22 @@ namespace VChatTiny.ViewModels
             Services.ChatMessageService.WriteMessageForEchoLive(Nickname ?? "匿名", Message);
             // 发送历史记录
             Services.ChatMessageService.WriteMessageForVChatDanmaku(AvatarPath ?? string.Empty, Nickname ?? "匿名", Message);
+            // CharTypeWriter发送Enter
+            //Services.ChatMessageService.WriteMessageForCharTypeWriter(Nickname ?? "匿名", true, "/enter");
             Message = null;
         }
 
         public void SendMessage(string message)
         {
+            // 将消息发送到VTypeWriter
             Services.ChatMessageService.WriteMessageForVTypewriter(message);
+            // 将消息发送到EchoLive
+            Services.ChatMessageService.WriteMessageForEchoLive(Nickname ?? "匿名", message);
+            // 发送历史记录
+            Services.ChatMessageService.WriteMessageForVChatDanmaku(AvatarPath ?? string.Empty, Nickname ?? "匿名", message);
         }
+
+        
 
         [RelayCommand]
         public void OpenConfigWindow()
@@ -109,6 +128,9 @@ namespace VChatTiny.ViewModels
                     break;
                 case "EchoLiveChat":
                     Clipboard.SetText($"http://localhost:{Port}/Echo-Live/live.html");
+                    break;
+                case "CharTypeWriter":
+                    Clipboard.SetText($"http://localhost:{Port}/CharTypeWriter/index.html");
                     break;
                 default:
                     break;
